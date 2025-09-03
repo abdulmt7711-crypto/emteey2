@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emteey | Get in Touch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #111;
+    }
+
+    header {
+      background: #000;
+      padding: 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: #ffb400;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 15px;
+      background: #f9f9f9;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #000;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .form-group input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      background: #ffb400;
+      color: #111;
+      font-weight: bold;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #ffa500;
+    }
+
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #ffb400;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>EMTEEY</h1>
+  </header>
+
+  <div class="form-container">
+    <h2>Get in Touch with Me</h2>
+    <form onsubmit="handleSubmit(event)">
+      <!-- First Name -->
+      <div class="form-group">
+        <label for="fname">First Name *</label>
+        <input type="text" id="fname" name="fname" required>
+      </div>
+
+      <!-- Last Name -->
+      <div class="form-group">
+        <label for="lname">Last Name *</label>
+        <input type="text" id="lname" name="lname" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+234..." required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label for="country">Country *</label>
+        <input type="text" id="country" name="country" value="Nigeria" required>
+      </div>
+
+      <!-- Program/Service -->
+      <div class="form-group">
+        <label for="service">Service You Need *</label>
+        <select id="service" name="service" required>
+          <option value="">-- Select --</option>
+          <option value="video">🎬 Video Editing</option>
+          <option value="web">💻 Web Design</option>
+          <option value="both">🎬 + 💻 Both Services</option>
+        </select>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Tell me what you need..."></textarea>
+      </div>
+
+      <!-- Consent -->
+      <div class="form-group">
+        <label>
+          <input type="checkbox" required> I consent to being contacted via Email or WhatsApp
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-submit">Submit</button>
+    </form>
+  </div>
+
+  <footer>
+    📞 09020899102 | 🎵 <a href="https://www.tiktok.com/@EmteeyCS">@EmteeyCS</a><br>
+    SKILL IS MY HUSTLE. CREATIVITY IS MY BRAND.
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      // Collect values
+      let fname = document.getElementById("fname").value;
+      let lname = document.getElementById("lname").value;
+      let phone = document.getElementById("phone").value;
+      let email = document.getElementById("email").value;
+      let country = document.getElementById("country").value;
+      let service = document.getElementById("service").value;
+      let message = document.getElementById("message").value;
+
+      // Build text for WhatsApp
+      let text = `New Request from Website:%0A
+Name: ${fname} ${lname}%0A
+Phone: ${phone}%0A
+Email: ${email}%0A
+Country: ${country}%0A
+Service: ${service}%0A
+Message: ${message}`;
+
+      // WhatsApp link (replace with your number if needed)
+      let whatsappURL = `https://wa.me/2349020899102?text=${text}`;
+
+      // Email link
+      let emailSubject = "New Service Request from Website";
+      let emailBody = `Name: ${fname} ${lname}%0A
+Phone: ${phone}%0A
+Email: ${email}%0A
+Country: ${country}%0A
+Service: ${service}%0A
+Message: ${message}`;
+      let mailtoURL = `mailto:your-emteey7711@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${emailBody}`;
+ // Redirect to Thank You page
+      window.location.href = "thankyou.html";
+    }
+  </script>
+
+</body>
+</html>
